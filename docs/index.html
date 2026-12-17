@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Insulation Verdict — Attic Insulation & Air Sealing Judge</title>
+<meta name="description" content="Is attic insulation worth it? Price the heat leaking through your ceiling in NPV, payback and break-even fuel price.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-32.png">
+<style>
+:root{--bg:#160D0D;--surface:#221214;--text:#F3EDE2;--accent:#C19A4B;--accent2:#8A2E2E;--muted:#c9bda6;--line:#C19A4B66}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,serif;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-size:.72rem}
+h1{font-size:2.4rem;margin:.2em 0 .1em;line-height:1.05}h2{color:var(--accent);border-bottom:4px double var(--accent);padding-bottom:6px}
+.sub{color:var(--muted);font-style:italic}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;margin:16px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:1.9rem}}
+label{display:block;font-size:.85rem;color:var(--muted)}input,select{width:100%;padding:10px;margin:4px 0 10px;background:#120909;color:var(--text);border:1px solid var(--line);border-radius:4px;font-size:1rem}
+button{background:var(--accent2);color:#F3EDE2;border:1px solid var(--accent);padding:11px 16px;border-radius:4px;cursor:pointer;font-family:inherit;font-weight:bold}
+button.gold{background:var(--accent2);color:var(--accent)}
+.hero{font-size:2.4rem;color:var(--accent);font-weight:bold}
+.seal{display:inline-block;border:3px double var(--accent);color:var(--accent);border-radius:50%;width:160px;height:160px;line-height:1.1;text-align:center;padding-top:52px;font-weight:bold;transform:rotate(-6deg)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{border-bottom:1px solid #ffffff22;padding:7px;text-align:right}td:first-child,th:first-child{text-align:left}
+.bar{height:18px;display:flex;overflow:hidden;border-radius:3px;margin:8px 0}.bar div{height:100%}
+.small{font-size:.85rem;color:var(--muted)} .row{display:flex;gap:10px;flex-wrap:wrap}
+hr.rule{border:none;border-top:4px double var(--accent)}
+</style></head><body><div class="wrap">
+<p class="eyebrow">Daily Tool · No. 80 · For Homeowners &amp; Landlords</p>
+<h1>The Insulation Verdict</h1><p class="sub">Your ceiling is a hole you heat all winter. Price the heat leaking through it — then decide if insulation pays, or if it's just a comfort tax.</p>
+
+<div class="card"><h2>Presets</h2><div class="row">
+<button onclick="preset(0)">The Grandmother House</button><button onclick="preset(1)">Drafty Oil House</button>
+<button onclick="preset(2)">Heat Pump, Mild Climate</button><button onclick="preset(3)">Already Decent Attic</button></div></div>
+
+<div class="card"><h2>Your house</h2><div class="grid">
+<div><label>Ceiling / attic floor area (sq ft)</label><input id="area" type="number" value="1200">
+<label>Current attic insulation (R-value)</label><input id="rNow" type="number" step="0.5" value="11">
+<label>Heating degree days / yr (HDD — Northeast ~5,500, Midwest ~6,500, South ~3,000)</label><input id="hdd" type="number" value="5500">
+<label>Years you will hold the house</label><input id="hold" type="number" value="10"></div>
+<div><label>Heating fuel</label><select id="fuel">
+<option value="gas">Natural gas — $ per therm</option><option value="oil" selected>Heating oil — $ per gallon</option>
+<option value="elec">Electric resistance — $ per kWh</option><option value="hp">Heat pump — $ per kWh</option><option value="propane">Propane — $ per gallon</option></select>
+<label>Fuel price $ (per unit above)</label><input id="fuelPrice" type="number" step="0.01" value="3.80">
+<label>Fuel yearly rise %</label><input id="fuelEsc" type="number" step="0.1" value="3">
+<label>Discount rate %</label><input id="disc" type="number" step="0.1" value="4"></div>
+</div></div>
+
+<div class="card"><h2>The three roads</h2><div class="grid">
+<div><label>Attic-only: add insulation to R-value</label><input id="rAttic" type="number" value="49">
+<label>Attic-only cost $ (blown-in, total)</label><input id="costAttic" type="number" value="2400">
+<label>Seal + Attic cost $ (air sealing + attic to same R)</label><input id="costSeal" type="number" value="3600">
+<label>Air sealing extra whole-house heating saving % (beyond attic)</label><input id="sealPct" type="number" step="0.5" value="12"></div>
+<div><label>Total annual heating bill $ (for the seal % — whole house)</label><input id="heatBill" type="number" value="2600">
+<label>Full envelope cost $ (walls + rim joist + attic)</label><input id="costFull" type="number" value="9500">
+<label>Full envelope total heating saving % of bill</label><input id="fullPct" type="number" step="0.5" value="28">
+<label>Comfort / resale credit at sale $ (credited to best road only if you enter it)</label><input id="comfort" type="number" value="0"></div>
+</div></div>
+
+<div class="card" style="text-align:center"><div id="seal" class="seal">—</div><div class="hero" id="headline">—</div><p id="verdictText"></p>
+<div class="grid" style="text-align:left">
+<div><p class="small">HEAT LOST THROUGH CEILING / YR — NOW</p><div class="hero" style="font-size:1.6rem" id="lossNow">—</div></div>
+<div><p class="small">ATTIC ONLY — NET NPV</p><div class="hero" style="font-size:1.6rem" id="npvAttic">—</div></div>
+<div><p class="small">SEAL + ATTIC — NET NPV</p><div class="hero" style="font-size:1.6rem" id="npvSeal">—</div></div>
+<div><p class="small">FULL ENVELOPE — NET NPV</p><div class="hero" style="font-size:1.6rem" id="npvFull">—</div></div>
+</div>
+<p id="breakEven"></p>
+<div class="bar" id="bar"></div><p class="small">Money anatomy of the winning road: upfront cost (oxblood) vs. fuel saved in NPV (gold).</p>
+<div id="ledger"></div></div>
+
+<div class="card"><h2>Fuel-price sensitivity</h2><p class="small">Winning road's net NPV if fuel costs −40% to +60% of what you entered. Insulation is a bet on fuel prices — see where the bet turns.</p><div id="sens"></div></div>
+
+<div class="card"><h2>The method</h2><p>Ceiling heat loss is physics, not a sales pitch: annual BTU lost = area × heating degree days × 24 ÷ R-value. At R-11 a 1,200 sq ft ceiling in a 5,500-HDD climate loses roughly 14.4 million BTU a year; at R-49 it loses about 3.2 million. That BTU gap is converted to fuel at each fuel's real heat content and efficiency — 100,000 BTU per therm of gas at 92%, 138,500 per gallon of oil at 85%, 91,500 per gallon of propane at 90%, 3,412 per kWh for electric resistance, and 3,412 × 2.8 COP for a heat pump — then priced, escalated at your fuel-rise rate, and discounted over your hold.</p>
+<p>Air sealing is priced separately and honestly: it does not change the ceiling's R-value, it cuts the whole house's heating bill by the percentage you enter, because most drafts are not in the attic floor you are insulating. The full envelope is likewise priced on its whole-bill saving percentage, not on ceiling physics alone. No road is credited with comfort or resale value unless you type a number in — warmth you can feel is real, but it is not fuel saved.</p>
+<p><b>Plain rule:</b> below R-19 in a cold climate, attic work almost always pays. Above R-38, you are usually buying comfort, not savings — and this page will tell you so.</p></div>
+
+<div class="card"><h2>Saved cases</h2><div class="row"><input id="saveName" placeholder="Name this case" style="flex:1"><button class="gold" onclick="saveCase()">Save case</button><button onclick="copySummary()">Copy summary</button></div><div id="saved"></div></div>
+<p class="small">Estimates only, from the numbers you enter. Degree days vary by year and microclimate; get a blower-door test and real quotes before you buy. Works offline. Nothing leaves your device.</p>
+</div>
+<script>
+const $=id=>document.getElementById(id), ids=["area","rNow","hdd","hold","fuel","fuelPrice","fuelEsc","disc","rAttic","costAttic","costSeal","sealPct","heatBill","costFull","fullPct","comfort"];
+const num=id=>parseFloat($(id).value)||0, fmt=n=>"$"+Math.round(n).toLocaleString();
+const FUELS={gas:{btu:100000,eff:0.92,label:"therms"},oil:{btu:138500,eff:0.85,label:"gallons"},elec:{btu:3412,eff:1,label:"kWh"},hp:{btu:3412,eff:2.8,label:"kWh"},propane:{btu:91500,eff:0.90,label:"gallons"}};
+function npvAnnual(annual,esc,disc,years){let t=0;for(let y=1;y<=years;y++){t+=annual*Math.pow(1+esc,y-1)/Math.pow(1+disc/100,y)}return t}
+function ceilingCost(R,priceMult){const f=FUELS[$("fuel").value];const btu=num("area")*num("hdd")*24/Math.max(1,R);const units=btu/(f.btu*f.eff);return {btu,units,cost:units*num("fuelPrice")*priceMult}}
+function calcWith(priceMult){
+ const hold=Math.max(1,num("hold")),disc=num("disc")/100,esc=num("fuelEsc")/100;
+ const now=ceilingCost(num("rNow"),priceMult), att=ceilingCost(num("rAttic"),priceMult);
+ const atticSaveYr=now.cost-att.cost;
+ const sealSaveYr=atticSaveYr + num("heatBill")*priceMult*(num("sealPct")/100);
+ const fullSaveYr=num("heatBill")*priceMult*(num("fullPct")/100);
+ const comfortPV=num("comfort")/Math.pow(1+disc,hold);
+ const roads=[
+  {name:"ATTIC ONLY",cost:num("costAttic"),saveYr:atticSaveYr,npv:npvAnnual(atticSaveYr,esc,num("disc"),hold)-num("costAttic")},
+  {name:"SEAL + ATTIC",cost:num("costSeal"),saveYr:sealSaveYr,npv:npvAnnual(sealSaveYr,esc,num("disc"),hold)-num("costSeal")},
+  {name:"FULL ENVELOPE",cost:num("costFull"),saveYr:fullSaveYr,npv:npvAnnual(fullSaveYr,esc,num("disc"),hold)-num("costFull")}];
+ roads.forEach(r=>{r.payback=r.saveYr>0?r.cost/r.saveYr:Infinity});
+ return {now,att,roads,comfortPV,hold,disc};
+}
+function calc(){
+ const {now,roads,comfortPV,hold}=calcWith(1);
+ const sorted=[...roads].sort((a,b)=>b.npv-a.npv); const best=sorted[0], second=sorted[1];
+ roads.forEach(r=>{if(r===best)r.npv+=comfortPV});
+ const bestNpv=best.npv, gap=bestNpv-second.npv;
+ let seal,why;
+ if(bestNpv<-500 && num("rNow")>=38){seal="SKIP IT";why="Your attic is already at R-"+num("rNow")+". The best road still loses "+fmt(-bestNpv)+" in NPV — you would be buying comfort, not savings. Buy it knowing that, or don't buy it."}
+ else if(bestNpv<-500){seal="COMFORT TAX";why="Even the best road loses "+fmt(-bestNpv)+" in NPV at these fuel prices. If you do it, do it for warm floors and quiet rooms — not for the payback poster."}
+ else if(gap<600){seal="CLOSE CALL";why="Only "+fmt(gap)+" separates "+best.name+" from "+second.name+" in NPV over "+hold+" years. Get both quotes; the cheaper contractor wins this one."}
+ else if(best.name==="SEAL + ATTIC"){seal="SEAL & INSULATE";why="Sealing wins by "+fmt(gap)+": the drafts were costing more than the thin insulation. Blown-in without sealing leaves the holes open."}
+ else if(best.name==="ATTIC ONLY"){seal="INSULATE NOW";why="Attic-only wins by "+fmt(gap)+" in NPV. Simple, cheap, and the ceiling was the leak that mattered."}
+ else {seal="GO FULL ENVELOPE";why="The full envelope wins by "+fmt(gap)+" in NPV — rare, and it only happens when the whole house leaks, not just the ceiling."}
+ $("seal").textContent=seal; $("headline").textContent=best.name+" — "+(bestNpv>=0?"+":"−")+fmt(Math.abs(bestNpv)).slice(0)+" net";
+ $("headline").textContent=best.name+" — "+(bestNpv>=0?"+":"-")+fmt(Math.abs(bestNpv))+" net NPV";
+ $("verdictText").textContent=why+" Payback on the winning road: "+(isFinite(best.payback)?best.payback.toFixed(1)+" years.":"never, at these prices.");
+ $("lossNow").textContent=fmt(now.cost)+"/yr";
+ $("npvAttic").textContent=(roads[0].npv>=0?"+":"-")+fmt(Math.abs(roads[0].npv));
+ $("npvSeal").textContent=(roads[1].npv>=0?"+":"-")+fmt(Math.abs(roads[1].npv));
+ $("npvFull").textContent=(roads[2].npv>=0?"+":"-")+fmt(Math.abs(roads[2].npv));
+ // break-even fuel price via binary search on price multiplier
+ let lo=0.1,hi=5; for(let i=0;i<40;i++){let mid=(lo+hi)/2;let r=calcWith(mid).roads.sort((a,b)=>b.npv-a.npv)[0]; if(r.npv<0)lo=mid;else hi=mid}
+ const bePrice=num("fuelPrice")*((lo+hi)/2);
+ $("breakEven").textContent="Break-even fuel price for the winning road: $"+bePrice.toFixed(2)+" per unit (you entered $"+num("fuelPrice").toFixed(2)+"). Below that price the work stops paying on fuel alone; above it, every winter pays you back.";
+ const savedNPV=best.npv+best.cost, tot=Math.max(1,savedNPV+0);
+ $("bar").innerHTML='<div style="background:#8A2E2E;width:'+(best.cost/Math.max(1,best.cost+savedNPV)*100)+'%"></div><div style="background:#C19A4B;width:'+(savedNPV/Math.max(1,best.cost+savedNPV)*100)+'%"></div>';
+ $("ledger").innerHTML="<table><tr><th>Line</th><th>Amount</th></tr>"
+ +"<tr><td>Ceiling heat loss now (R-"+num("rNow")+")</td><td>"+Math.round(now.btu/1e6)+" MMBTU/yr · "+fmt(now.cost)+"/yr</td></tr>"
+ +"<tr><td>Ceiling heat loss at R-"+num("rAttic")+"</td><td>"+Math.round(calcWith(1).att.btu/1e6)+" MMBTU/yr · "+fmt(calcWith(1).att.cost)+"/yr</td></tr>"
+ +roads.map(r=>"<tr><td>"+r.name+" — save "+fmt(r.saveYr)+"/yr, cost "+fmt(r.cost)+", payback "+(isFinite(r.payback)?r.payback.toFixed(1)+" yrs":"never")+"</td><td>"+(r.npv>=0?"+":"-")+fmt(Math.abs(r.npv))+"</td></tr>").join("")+"</table>";
+ let s="<table><tr><th>Fuel price</th><th>Best road</th><th>Net NPV</th></tr>";
+ [0.6,0.8,1,1.3,1.6].forEach(m=>{let r=calcWith(m).roads.sort((a,b)=>b.npv-a.npv)[0];s+="<tr><td>$"+(num("fuelPrice")*m).toFixed(2)+"</td><td>"+r.name+"</td><td>"+(r.npv>=0?"+":"-")+fmt(Math.abs(r.npv))+"</td></tr>"});s+="</table>";$("sens").innerHTML=s;
+ window._summary="The Insulation Verdict: "+seal+" — "+best.name+" net NPV "+(bestNpv>=0?"+":"-")+fmt(Math.abs(bestNpv))+", payback "+(isFinite(best.payback)?best.payback.toFixed(1)+" yrs":"never")+", ceiling loss now "+fmt(now.cost)+"/yr, break-even fuel $"+bePrice.toFixed(2)+".";
+ renderSaved();
+}
+const presets=[
+{area:1100,rNow:8,hdd:5500,hold:10,fuel:"oil",fuelPrice:3.80,fuelEsc:3,disc:4,rAttic:49,costAttic:2200,costSeal:3400,sealPct:12,heatBill:2600,costFull:9500,fullPct:28,comfort:0},
+{area:1400,rNow:11,hdd:6200,hold:12,fuel:"oil",fuelPrice:4.10,fuelEsc:3.5,disc:4,rAttic:49,costAttic:2800,costSeal:4100,sealPct:14,heatBill:3100,costFull:11000,fullPct:30,comfort:0},
+{area:1200,rNow:19,hdd:3200,hold:10,fuel:"hp",fuelPrice:0.18,fuelEsc:2.5,disc:4,rAttic:49,costAttic:2400,costSeal:3600,sealPct:10,heatBill:1300,costFull:9500,fullPct:24,comfort:0},
+{area:1200,rNow:38,hdd:5500,hold:8,fuel:"gas",fuelPrice:1.60,fuelEsc:3,disc:4,rAttic:49,costAttic:2400,costSeal:3600,sealPct:8,heatBill:1900,costFull:9500,fullPct:18,comfort:0}];
+function preset(i){const p=presets[i];ids.forEach(id=>{if(p[id]!==undefined)$(id).value=p[id]});calc()}
+function saveCase(){const n=$("saveName").value||"Case";const d={};ids.forEach(id=>d[id]=$(id).value);const all=JSON.parse(localStorage.getItem("insulCases")||"[]");all.push({n,d,s:window._summary});localStorage.setItem("insulCases",JSON.stringify(all));renderSaved()}
+function renderSaved(){const all=JSON.parse(localStorage.getItem("insulCases")||"[]");$("saved").innerHTML=all.map((c,i)=>"<p>"+c.n+" — "+c.s+" <button onclick='loadCase("+i+")'>Load</button></p>").join("")}
+function loadCase(i){const all=JSON.parse(localStorage.getItem("insulCases")||"[]");ids.forEach(id=>{if(all[i].d[id]!==undefined)$(id).value=all[i].d[id]});calc()}
+function copySummary(){navigator.clipboard&&navigator.clipboard.writeText(window._summary)}
+ids.forEach(id=>$(id).addEventListener("input",calc));calc();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+</script></body></html>
